@@ -1,0 +1,16 @@
+---
+import '../styles/global.css'
+
+import InkstainLight from '../assets/images/inkstain/inkstain-light.svg'
+import InkstainDark from '../assets/images/inkstain/inkstain-dark.svg'
+---
+<head>
+  <script is:inline>
+    const saved = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", saved ? saved === "dark" : prefersDark);
+  </script>
+</head>
+
+<img class="dark:hidden flex" src={InkstainLight.src}>
+<img class="hidden dark:flex" src={InkstainDark.src}>
