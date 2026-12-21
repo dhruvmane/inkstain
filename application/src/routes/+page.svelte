@@ -1,2 +1,10 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script>
+    import inkstainIconLight from "#lib/assets/images/inkstain/inkstain-light.svg"
+    import inkstainIconDark from "#lib/assets/images/inkstain/inkstain-dark.svg"
+</script>
+
+<main>
+    <div>
+        <img src={inkstainIconLight}>
+    </div>
+</main>
