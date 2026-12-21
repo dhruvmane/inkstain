@@ -7,10 +7,13 @@ import InkstainLogo from '../components/InkstainLogo.astro';
 ---
 
 <Main>
-    <a href="#top" id="logo" class="fixed top-4 left-1/2 z-50 w-100" aria-label="Back to top">
+    <a href="#top" id="logo" class="fixed top-4 left-1/2 z-50 w-80 md:w-100" aria-label="Back to top">
         <div id="stretch">
             <InkstainLogo />
         </div>
+        <p id="tagline" class="absolute top-full left-0 w-full mt-2 text-center text-3xl font-ui text-neutral-900 dark:text-neutral-100 pointer-events-none">
+            Write with Intent.
+        </p>
     </a>
     <div class="h-svh"></div>
     <div class="h-[200vh]"></div>
@@ -24,6 +27,10 @@ import InkstainLogo from '../components/InkstainLogo.astro';
         transform-origin: top center;
     }
 
+    #tagline {
+        opacity: calc(1 - var(--p) * 4);
+    }
+    
     :global(html) {
         scroll-behavior: smooth;
     }
