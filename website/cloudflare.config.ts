@@ -3,7 +3,7 @@ import * as entrypoint from '@astrojs/cloudflare/entrypoints/server' with { type
 
 export default defineConfig({
 	worker: {
-		name: "website",
+		name: "inkstain",
 		compatibilityDate: "2026-12-17",
 		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint,
