@@ -5,4 +5,6 @@
 	let { children }: LayoutProps = $props();
 </script>
 
-{@render children()}
+<div>
+    {@render children()}
+</div>
