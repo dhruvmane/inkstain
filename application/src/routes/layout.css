@@ -2,11 +2,12 @@
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
+@import '@fontsource/instrument-serif';
 
 @custom-variant dark (&:is(.dark *));
 
 @utility duration-ui {
-    duration: 200ms;
+    duration: 210ms;
 }
 
 :root {
@@ -80,6 +81,7 @@
 
 @theme inline {
     --color-main: var(--color-background);
+    --font-ui: "Instrument Serif";
 
 	--font-sans: 'Inter Variable', sans-serif;
 	--color-sidebar-ring: var(--sidebar-ring);
@@ -138,6 +140,34 @@
     .page {
         @apply min-h-screen w-full bg-main;
         @apply flex flex-col;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' %3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' %3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
     }
+}
+
+
+@keyframes fade-in {
+	from { opacity: 0; }
+}
+
+@keyframes fade-out {
+	to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:root {
+		--fade: 210ms;
+		--gap: 300ms;
+	}
+
+	::view-transition {
+		background: var(--color-background);
+	}
+
+	:root::view-transition-old(root) {
+		animation: var(--fade) both fade-out;
+	}
+
+	:root::view-transition-new(root) {
+		animation: var(--fade) calc(var(--fade) + var(--gap)) both fade-in;
+	}
 }

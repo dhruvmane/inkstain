@@ -7,6 +7,11 @@ import InkstainLogo from '../components/InkstainLogo.astro';
 ---
 
 <Main>
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-40 flex justify-center gap-10 px-6 py-6 text-lg font-ui text-neutral-900 dark:text-neutral-100">
+        <a href="#features" class="hover:underline underline-offset-4">Features</a>
+        <a href="#download" class="hover:underline underline-offset-4">Download</a>
+        <a href="https://github.com/dhruvmane/inkstain" class="hover:underline underline-offset-4">Github</a>
+    </nav>
     <a href="#top" id="logo" class="fixed top-4 left-1/2 z-50 w-80 md:w-100" aria-label="Back to top">
         <div id="stretch">
             <InkstainLogo />
@@ -16,7 +21,36 @@ import InkstainLogo from '../components/InkstainLogo.astro';
         </p>
     </a>
     <div class="h-svh"></div>
-    <div class="h-[200vh]"></div>
+    <!-- <div class="h-[200vh]"></div> -->
+
+    <section id="download" class="min-h-svh flex flex-col items-center justify-center px-6 py-32 text-center font-ui text-neutral-900 dark:text-neutral-100">
+        <h2 class="text-4xl md:text-5xl">Download Inkstain</h2>
+        <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">
+            Choose your platform and start writing.
+        </p>
+    
+        <div class="mt-10 flex w-full max-w-xs flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
+            <a href="#" class="rounded-full bg-neutral-900 px-8 py-3 text-neutral-100 transition-opacity hover:opacity-80 dark:bg-neutral-100 dark:text-neutral-900">
+                Download for macOS
+            </a>
+            <a href="#" class="rounded-full border border-current px-8 py-3 transition-opacity hover:opacity-60">
+                Download for Windows
+            </a>
+            <a href="#" class="rounded-full border border-current px-8 py-3 transition-opacity hover:opacity-60">
+                Download for Linux
+            </a>
+        </div>
+    </section>
+
+    <footer class="flex flex-col items-center gap-3 border-t border-neutral-200 px-6 py-8 text-sm font-ui text-neutral-600 sm:flex-row sm:justify-between dark:border-neutral-800 dark:text-neutral-400">
+        <p>© {new Date().getFullYear()} Inkstain</p>
+    
+        <div class="flex gap-6">
+            <a href="#" class="hover:underline underline-offset-4">Privacy</a>
+            <a href="#" class="hover:underline underline-offset-4">Terms</a>
+            <a href="#" class="hover:underline underline-offset-4">Contact</a>
+        </div>
+    </footer>
 </Main>
 
 <style>
@@ -38,6 +72,22 @@ import InkstainLogo from '../components/InkstainLogo.astro';
     @media (prefers-reduced-motion: reduce) {
         :global(html) {
             scroll-behavior: auto;
+        }
+    }
+
+    #navbar {
+        transition: opacity 0.25s, translate 0.25s, visibility 0.25s;
+    }
+    
+    #navbar.is-hidden {
+        opacity: 0;
+        translate: 0 -100%;
+        visibility: hidden; /* not clickable or focusable while hidden */
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+        #navbar {
+            transition: none;
         }
     }
 </style>
@@ -90,4 +140,14 @@ import InkstainLogo from '../components/InkstainLogo.astro';
     }
 
     if (!reduced) animate();
+</script>
+
+<script>
+    const navbar = document.getElementById('navbar')!;
+
+    const updateNavbar = () =>
+        navbar.classList.toggle('is-hidden', window.scrollY > 10);
+
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar(); // handles reloading partway down the page
 </script>

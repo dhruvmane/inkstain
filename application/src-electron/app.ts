@@ -4,8 +4,15 @@ import path from 'node:path'
 
 app.whenReady().then(() => {
   const appWindow = new BrowserWindow({
-    width: 720,
-    height: 480
+    width: 1280,
+    height: 720,
+    title: "Inkstain",
+    titleBarStyle: 'hidden',
+    titleBarOverlay: {
+      color: 'rgba(0, 0, 0, 0)',
+      symbolColor: '#ffffff',
+      height: 36,
+    }
   })
 
   if (process.env.IS_DEV) {

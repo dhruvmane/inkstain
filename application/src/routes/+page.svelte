@@ -1,10 +1,9 @@
 <script>
-    import inkstainIconLight from "#lib/assets/images/inkstain/inkstain-light.svg"
-    import inkstainIconDark from "#lib/assets/images/inkstain/inkstain-dark.svg"
-
     // Components
+    import InkstainLogo from "#lib/components/inkstain/Logo.svelte"
     import Photographs from "#lib/components/inkstain/Photographs.svelte";
 
+    
     // SHADCN
    	import LoaderIcon from "@lucide/svelte/icons/loader";
     import { Button } from "#lib/components/ui/button/index.ts";
@@ -17,13 +16,15 @@
             <Photographs />
         </div>
         <div class="flex flex-col items-center gap-2">
-            <div class="w-100">
-                <img src={inkstainIconLight} alt="Inkstain">
+            <div class="w-75">
+                <InkstainLogo />
             </div>
-            <Button disabled size="sm">
-                <Spinner data-icon="inline-start" />
-                Loading
-            </Button>
+            <a href="/setup/choose-account">
+                <Button disabled size="sm">
+                    <Spinner data-icon="inline-start" />
+                    Loading
+                </Button>
+            </a>
         </div>
     </div>
 </main>
