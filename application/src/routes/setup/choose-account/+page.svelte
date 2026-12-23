@@ -1,7 +1,11 @@
 <script>
     import InkstainLogo from "#lib/components/inkstain/Logo.svelte"
+    
     // components
     import Profile from "#lib/components/inkstain/Profile.svelte";
+
+    // SHADCN
+    
 </script>
 
 <main class="page grid grid-cols-1 items-center">
@@ -15,8 +19,8 @@
         </div>
 
         <div class="py-10 mx-auto flex gap-2">
-            <Profile />
-            <Profile />
+            <a href="/setup/welcome"><Profile /></a>
+            <a href="/setup/welcome"><Profile /></a>
         </div>
     </div>
 </main>
